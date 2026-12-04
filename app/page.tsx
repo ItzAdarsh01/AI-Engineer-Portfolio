@@ -47,8 +47,8 @@ export default function Home() {
       `}</style>
 
       <Image
-        src="/images/wallpaper.png"
-        alt="macOS Wallpaper"
+        src="/images/ai-neural-wallpaper.svg"
+        alt="Abstract AI neural network wallpaper"
         fill
         sizes="100vw"
         className={`${styles.wallpaper} hidden md:block`}

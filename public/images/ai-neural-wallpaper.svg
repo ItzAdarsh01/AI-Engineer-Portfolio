@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="background" x1="120" y1="40" x2="1450" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#11152f"/>
+      <stop offset=".52" stop-color="#101c3f"/>
+      <stop offset="1" stop-color="#07111f"/>
+    </linearGradient>
+    <radialGradient id="violetGlow" cx="0" cy="0" r="1" gradientTransform="matrix(650 460 -560 790 300 180)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6d38d4" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#6d38d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="0" cy="0" r="1" gradientTransform="matrix(520 380 -390 530 1260 500)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#087eaa" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#087eaa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="thread" x1="780" y1="180" x2="1510" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9b8cff" stop-opacity=".08"/>
+      <stop offset=".5" stop-color="#69e1ef" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#a8a0ff" stop-opacity=".12"/>
+    </linearGradient>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <path fill="url(#background)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#violetGlow)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#cyanGlow)" d="M0 0h1600v900H0z"/>
+
+  <g stroke="url(#thread)" stroke-width="1.5">
+    <path d="m850 169 139 77 17 147-106 95-158-30-63-132 47-118z"/>
+    <path d="m989 246 153-34 119 95-9 152-129 87-117-61-106 3"/>
+    <path d="m850 169 292 43 11 247 184 0"/>
+    <path d="m742 326 264 67 246 114"/>
+    <path d="m905 488 0 158 142 84 190-56 24-168"/>
+    <path d="m1006 393 147 66 13 187"/>
+    <path d="m1142 212 99-79 117 44 31 130-128 0"/>
+    <path d="m1241 133 117-46 141 88-10 132-100 0"/>
+    <path d="m1390 274 99 118-94 131-142-34-87-30"/>
+    <path d="m1241 133 49 174-149 152"/>
+    <path d="m1047 730 3 98 131 25 86-82-30-99"/>
+    <path d="m1178 853 155 2 62-85-0-247"/>
+    <path d="m1489 392 111 42v149l-111 54"/>
+    <path d="m1333 855 112 36 155-80"/>
+  </g>
+
+  <g fill="#91efff" opacity=".8">
+    <circle cx="850" cy="169" r="4"/><circle cx="989" cy="246" r="5"/>
+    <circle cx="1006" cy="393" r="4"/><circle cx="742" cy="326" r="4"/>
+    <circle cx="905" cy="488" r="5"/><circle cx="1142" cy="212" r="4"/>
+    <circle cx="1241" cy="133" r="5"/><circle cx="1390" cy="274" r="4"/>
+    <circle cx="1490" cy="392" r="5"/><circle cx="1047" cy="730" r="4"/>
+    <circle cx="1178" cy="853" r="5"/><circle cx="1333" cy="855" r="4"/>
+    <circle cx="1600" cy="434" r="4"/><circle cx="1579" cy="891" r="4"/>
+  </g>
+
+  <g fill="#65dff4" opacity=".45" filter="url(#softGlow)">
+    <circle cx="989" cy="246" r="8"/><circle cx="1241" cy="133" r="8"/>
+    <circle cx="1490" cy="392" r="9"/><circle cx="1178" cy="853" r="8"/>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
 
@@ -16,6 +16,11 @@ export default function ChatWindow({ onClose }: { onClose?: () => void }) {
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const assistantMessageRef = useRef("");
+    const messagesEndRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        messagesEndRef.current?.scrollIntoView({ block: "end" });
+    }, [messages, isLoading]);
 
     const handleSendMessage = async (msg: string) => {
         if (!msg.trim()) return;
@@ -66,7 +71,7 @@ export default function ChatWindow({ onClose }: { onClose?: () => void }) {
 
     return (
         <div
-            className="w-[340px] md:w-[400px] h-[500px] flex flex-col rounded-xl overflow-hidden border border-white/10 bg-[#1c1c1e] shadow-2xl"
+            className="flex h-[min(500px,calc(100dvh_-_2rem))] w-[min(400px,calc(100vw_-_2rem))] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#1c1c1e] shadow-2xl"
         >
             {/* Chat Header */}
             <div className="window-handle cursor-grab active:cursor-grabbing flex items-center px-4 py-3 border-b border-white/[0.07] bg-[#2a2a2c] relative">
@@ -86,7 +91,7 @@ export default function ChatWindow({ onClose }: { onClose?: () => void }) {
             </div>
 
             {/* Chat Messages */}
-            <div className="flex-1 bg-[#1a1a1c] overflow-y-auto p-4 flex flex-col gap-3 min-h-[250px] scrollbar-thin scrollbar-thumb-white/20">
+            <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-[#1a1a1c] p-4 scrollbar-thin scrollbar-thumb-white/20">
                 {messages.length === 0 ? (
                     <div className="flex flex-col items-start gap-2 h-full">
                         <span className="text-[14px] font-medium text-white/80 mb-2">👋 Ask me anything!</span>
@@ -123,6 +128,7 @@ export default function ChatWindow({ onClose }: { onClose?: () => void }) {
                         <div className="w-1.5 h-1.5 bg-white/50 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
                     </div>
                 )}
+                <div ref={messagesEndRef} />
             </div>
 
             {/* Chat Input */}
