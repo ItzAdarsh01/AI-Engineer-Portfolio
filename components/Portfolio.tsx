@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -18,7 +18,8 @@ interface Experience {
     role: string;
     period: string;
     location: string;
-    badge: "active" | "freelance";
+    badge: "current" | "previous";
+    highlights: string[];
 }
 
 // ─── Data — edit this section ────────────────────────────────────────────────
@@ -26,97 +27,65 @@ interface Experience {
 const PROJECTS: Project[] = [
     {
         id: 1,
-        icon: "/images/anydropi.png",
-        name: "AnyDrop",
-        description: "AnyDrop lets you instantly share text, files, or snippets across devices using a temporary PIN. Drop your content once, open it anywhere — no accounts, no logins, no friction.",
-        techs: ["Nextjs", "Tailwind", "Apis", "Cloudinary", "jwt"],
-        github: "https://github.com/saurabhkushwaha438/anydrop",
-        live: "https://anydrop-chi.vercel.app/",
+        icon: "📚",
+        name: "RAG Document Search",
+        description: "A document search and question-answering system using retrieval-augmented generation, ChromaDB, SQLite, and Graph RAG.",
+        techs: ["Python", "ChromaDB", "SQLite", "Graph RAG", "Azure DevOps"],
     },
     {
         id: 2,
-        icon: "/images/rageval.png",
-        name: "Prism - RagEvaluator",
-        description: "A RAG evaluation suite to benchmark retrieval quality, answer relevance, faithfulness, and end-to-end performance.",
-        techs: ["Next.js", "TypeScript", "RAG", "LLMs", "Vector Database", "OpenAI APIs"],
-        github: "https://github.com/saurabhkushwaha438/Prism",
-        live: "https://prism-eight-snowy.vercel.app/",
+        icon: "🤖",
+        name: "Production AI Inference Platform",
+        description: "A production-ready inference service running Qwen2.5 locally through Ollama, served with FastAPI and Apache on Linux.",
+        techs: ["FastAPI", "Ollama", "Qwen2.5", "Pydantic", "Apache", "Linux"],
     },
     {
         id: 3,
-        icon: "/images/urlshortner.png",
-        name: "URL Shortener",
-        description: "URL Shortener is a tool that shortens URLs and provides analytics about the clicks on the shortened URLs.",
-        techs: ["Nodejs", "Redis", "Docker", "React", "Express"],
-        github: "https://github.com/saurabhkushwaha438/urlshortner",
-        live: "https://urlshortnerfrontend-steel.vercel.app/",
-    },
-    {
-        id: 4,
-        icon: "/images/prepmate.png",
-        name: "PrepMate",
-        description: "PrepMate Crack Your Placement Interviews Practice OS, DBMS, CN, and HR questions with an AI mentor designed to simulate the intensity of real-world technical evaluations",
-        techs: ["Nextjs", "TypeScript", "Geminie API"],
-        github: "https://github.com/saurabhkushwaha438/prepmate",
-        live: "https://prepmate-theta.vercel.app/",
-    },
-    {
-        id: 5,
-        icon: "/images/frogsafari.png",
-        name: "FrogsSafari",
-        description:
-            "Frog Safari is a 2D side-scroller game where you help a adorable frog hop across treacherous terrain, avoiding obstacles and collecting treats to reach its pond. Built with React and modern web technologies, this game brings charming visuals and smooth gameplay to your browser.",
-        techs: ["javascript", "canavas", "OOPs"],
-        github: "https://github.com/saurabhkushwaha438/Frog-Soar-Sky-Safari",
-        live: "https://saurabhkushwaha438.github.io/Frog-Soar-Sky-Safari/",
-    },
-    {
-        id: 6,
-        icon: "/images/dashboardi.png",
-        name: "CoinInsight",
-        description:
-            "CoinInsight is an  Crypto Market Dashboard that provides real-time coin tracking, advanced analytics, and coins comparision",
-        techs: ["Nextjs", "Shadcn ui", "Typescript", "JWT"],
-        github: "https://github.com/saurabhkushwaha438/frontend-dashboard",
-        live: "https://coininsight.vercel.app/",
-    },
-    {
-        id: 7,
-        icon: "🌐",
-        name: "Production Grade CMS Backend",
-        description:
-            "Production Grade CMS Backend is a content management system backend with role based content management system",
-        techs: ["Express", "JWT", "MongoDB", "Cloudinary", "multer"],
-        github: "https://github.com/saurabhkushwaha438/project_3_backend-content-management-system-",
-        live: "https://github.com/saurabhkushwaha438/project_3_backend-content-management-system-",
-    },
-    {
-        id: 8,
-        icon: "🌐",
-        name: "ChatRoomServer",
-        description:
-            "A simple chatroom server built with Java, allowing multiple clients to connect and communicate in real time. This project demonstrates the use of multithreading and socket programming.",
-        techs: ["Java", "multithreading", "socket programming"],
-        github: "https://github.com/saurabhkushwaha438/chatroomserver",
-        live: "https://github.com/saurabhkushwaha438/chatroomserver",
+        icon: "⚙️",
+        name: "Enterprise Backend APIs",
+        description: "A set of secure REST APIs with database migrations, authentication, and PostgreSQL persistence for enterprise applications.",
+        techs: ["FastAPI", "SQLAlchemy", "Alembic", "PostgreSQL", "JWT", "REST"],
     },
 ];
 
 const EXPERIENCE: Experience[] = [
     {
-        company: "OWASP SasanLabs",
-        role: "Open Source Contributor",
-        period: "Present",
-        location: "Remote · Open Source",
-        badge: "active",
+        company: "Lagozon Technologies Private Limited",
+        role: "AI Engineer",
+        period: "Aug 2026 – Present",
+        location: "Delhi",
+        badge: "current",
+        highlights: [
+            "Fine-tuned open-source LLMs and built RAG applications with LangChain, vector databases, and OpenAI.",
+            "Delivered on-prem multimodal RAG with local Llama, OCR, and embeddings; improved AI/ML accuracy and latency.",
+            "Automated CI/CD delivery to Azure App Service with Azure DevOps.",
+        ],
     },
     {
-        company: "LegalEye Partners",
-        role: "Full Stack Developer",
-        period: "2024",
-        location: "Remote · Contract",
-        badge: "freelance",
+        company: "Cyfuture India Private Limited",
+        role: "Associate Software Engineer",
+        period: "Jul 2024 – Jul 2026",
+        location: "Noida",
+        badge: "previous",
+        highlights: [
+            "Built and maintained enterprise web applications serving 5,000+ daily users.",
+            "Resolved production issues and optimized SQL queries and database performance.",
+        ],
     },
+];
+
+const EDUCATION = {
+    degree: "B.Tech, Computer Science and Engineering",
+    institution: "Ajay Kumar Garg Engineering College",
+    period: "Dec 2020 – Jun 2024",
+    result: "CGPA 8.3 / 10",
+};
+
+const ACHIEVEMENTS = [
+    "Qualified for Kavach 2023.",
+    "President, Software Incubator Technical Society (2023–2024).",
+    "Solved 500+ data structures and algorithms problems.",
+    "Microsoft and LinkedIn Learning Career Essentials in Data Analysis.",
 ];
 
 
@@ -157,7 +126,7 @@ function TitleBar({ onClose }: { onClose?: () => void }) {
                 <button className="w-3 h-3 rounded-full bg-[#28C840]" title="Maximize" />
             </div>
             <span className="absolute left-1/2 -translate-x-1/2 text-[12px] font-medium text-white/50 pointer-events-none tracking-wide flex items-center gap-1.5">
-                <span className="text-[10px]">📁</span> saurabh.dev
+                <span className="text-[10px]">📁</span> adarsh.dev
             </span>
         </div>
     );
@@ -181,7 +150,7 @@ function ProjectList({ projects }: { projects: Project[] }) {
                 return (
                     <div
                         key={project.id}
-                        className="relative group bg-white/[0.03] border border-white/[0.05] rounded-[12px] p-4 overflow-hidden hover:bg-white/[0.06] hover:border-white/[0.12] transition-all cursor-pointer"
+                        className={`relative group bg-white/[0.03] border border-white/[0.05] rounded-[12px] p-4 overflow-hidden hover:bg-white/[0.06] hover:border-white/[0.12] transition-all ${projectUrl ? "cursor-pointer" : "cursor-default"}`}
                         style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,.18), 0 8px 30px rgba(0,0,0,.2)" }}
                     >
                         {/* Stretched clickable link covering the whole project card */}
@@ -199,11 +168,7 @@ function ProjectList({ projects }: { projects: Project[] }) {
                         <div className="flex items-start justify-between mb-3">
                             {/* App icon style */}
                             <div className="w-[42px] h-[42px] rounded-[10px] bg-white/[0.08] border border-white/10 group-hover:border-white/20 flex items-center justify-center text-xl shrink-0 shadow-sm overflow-hidden transition-colors">
-                                {project.icon.startsWith('/') ? (
-                                    <img src={project.icon} alt={project.name} className="w-full h-full object-cover" />
-                                ) : (
-                                    project.icon
-                                )}
+                                {project.icon}
                             </div>
                             <div className="flex gap-1.5 relative z-20">
                                 {project.live && (
@@ -233,14 +198,16 @@ function ProjectList({ projects }: { projects: Project[] }) {
                             <h3 className="text-[14px] text-white/90 group-hover:text-white transition-colors" style={{ fontWeight: 600, letterSpacing: "-0.02em" }}>
                                 {project.name}
                             </h3>
-                            <svg
-                                className="w-3.5 h-3.5 text-white/30 group-hover:text-white/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                            >
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7M17 7H7M17 7V17" />
-                            </svg>
+                            {projectUrl && (
+                                <svg
+                                    className="w-3.5 h-3.5 text-white/30 group-hover:text-white/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7M17 7H7M17 7V17" />
+                                </svg>
+                            )}
                         </div>
                         <p className="text-[13px] text-white/50 leading-relaxed mb-3.5 group-hover:text-white/60 transition-colors" style={{ fontWeight: 450 }}>
                             {project.description}
@@ -275,13 +242,13 @@ function ExpCard({ exp }: { exp: Experience }) {
             <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between mb-0.5">
                     <span className="text-[14px] text-white/90 truncate" style={{ fontWeight: 600, letterSpacing: "-0.02em" }}>{exp.company}</span>
-                    {exp.badge === "active" ? (
+                    {exp.badge === "current" ? (
                         <span className="text-[10px] font-medium flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0A84FF]/15 text-[#0A84FF] border border-[#0A84FF]/30 shadow-[0_0_10px_rgba(10,132,255,0.25)] ml-2 shrink-0">
-                            Active member
+                            Current
                         </span>
                     ) : (
                         <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-white/60 border border-white/10 ml-2 shrink-0">
-                            Freelance
+                            Previous
                         </span>
                     )}
                 </div>
@@ -290,6 +257,9 @@ function ExpCard({ exp }: { exp: Experience }) {
                     <span>{exp.period}</span>
                     <span>{exp.location}</span>
                 </div>
+                <ul className="mt-2 space-y-1 text-[11px] leading-relaxed text-white/50">
+                    {exp.highlights.map((highlight) => <li key={highlight}>• {highlight}</li>)}
+                </ul>
             </div>
         </div>
     );
@@ -298,23 +268,6 @@ function ExpCard({ exp }: { exp: Experience }) {
 // ─── Root component ───────────────────────────────────────────────────────────
 
 export default function Portfolio({ onClose, onOpenChat }: { onClose?: () => void, onOpenChat?: () => void }) {
-    const [time, setTime] = useState("");
-
-    useEffect(() => {
-        const tick = () => {
-            const now = new Date();
-            let h = now.getHours();
-            const m = now.getMinutes();
-            const ampm = h >= 12 ? "PM" : "AM";
-            h = h % 12 || 12;
-            setTime(`${h}:${m.toString().padStart(2, "0")} ${ampm}`);
-        };
-        tick();
-        const id = setInterval(tick, 5000);
-        return () => clearInterval(id);
-    }, []);
-
-
     return (
         <div
             className="
@@ -360,21 +313,21 @@ export default function Portfolio({ onClose, onOpenChat }: { onClose?: () => voi
                                 "inset 0 1px 0 rgba(255,255,255,.18), 0 8px 30px rgba(0,0,0,.2)"
                         }}
                     >
-                        <img src="/images/dp.jpeg" alt="Avatar" className="w-full h-full rounded-full object-cover shrink-0" />
+                        <div className="w-full h-full rounded-full flex items-center justify-center text-lg font-semibold text-white/80">AK</div>
                     </div>
                     <div>
                         <h1 className="text-[22px] text-white/90 leading-tight" style={{ fontWeight: 600, letterSpacing: "-0.02em" }}>
-                            Saurabh Kushwaha
+                            Adarsh Kasaudhan
                         </h1>
                         <p className="text-[13px] text-white/50 mt-1" style={{ fontWeight: 450 }}>
-                            Full Stack Developer · Open Source Contributor
+                            AI Engineer · Generative AI & Backend Systems
                         </p>
                     </div>
                 </section>
 
                 {/* Tags (macOS rounded pills) */}
                 <div className="flex flex-wrap gap-2 mb-5">
-                    {["Full Stack", "React", "TypeScript", "Node.js", "Next.js", "Security"].map(
+                    {["AI Engineering", "Python", "FastAPI", "RAG", "LLMs", "Backend Systems"].map(
                         (tag, i) => (
                             <span
                                 key={tag}
@@ -391,14 +344,14 @@ export default function Portfolio({ onClose, onOpenChat }: { onClose?: () => voi
 
                 {/* Bio */}
                 <p className="text-[13px] text-white/60 leading-relaxed mb-5" style={{ fontWeight: 450 }}>
-                    Building cool stuff and contributing to open source security tooling.
-                    Member of OWASP SasanLabs. Currently doing fullstack development and learning AI engineering.
+                    AI Engineer with 2+ years of experience building backend systems and production GenAI applications.
+                    I work across RAG, LLM fine-tuning, inference services, and on-prem multimodal AI.
                 </p>
 
                 {/* Social Links */}
                 <div className="flex flex-wrap gap-2.5 mb-8">
                     <a
-                        href="https://github.com/saurabhkushwaha438"
+                        href="https://github.com/ItzAdarsh01"
                         target="_blank"
                         rel="noreferrer"
                         className="text-[12px] font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/[0.05] text-white/80 hover:bg-white/[0.1] hover:text-white transition-all shadow-sm"
@@ -407,7 +360,7 @@ export default function Portfolio({ onClose, onOpenChat }: { onClose?: () => voi
                         GitHub
                     </a>
                     <a
-                        href="https://www.linkedin.com/in/saurabhkushwaha438/"
+                        href="https://www.linkedin.com/in/adarsh-kasaudhan-748b93284"
                         target="_blank"
                         rel="noreferrer"
                         className="text-[12px] font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/[0.05] text-white/80 hover:bg-[#0A66C2]/15 hover:border-[#0A66C2]/30 hover:text-[#0A84FF] transition-all shadow-sm"
@@ -416,13 +369,10 @@ export default function Portfolio({ onClose, onOpenChat }: { onClose?: () => voi
                         LinkedIn
                     </a>
                     <a
-                        href="https://x.com/_100rbh_"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[12px] font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/[0.05] text-white/80 hover:bg-[#1DA1F2]/15 hover:border-[#1DA1F2]/30 hover:text-[#1DA1F2] transition-all shadow-sm"
+                        href="mailto:adarsh171101@gmail.com"
+                        className="text-[12px] font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/[0.05] text-white/80 hover:bg-white/[0.1] hover:text-white transition-all shadow-sm"
                     >
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="opacity-70"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
-                        Twitter
+                        Email
                     </a>
                 </div>
 
@@ -438,6 +388,25 @@ export default function Portfolio({ onClose, onOpenChat }: { onClose?: () => voi
                 <section id="projects" className="mb-2">
                     <SectionHead>Projects</SectionHead>
                     <ProjectList projects={PROJECTS} />
+                </section>
+
+                <section id="education" className="mb-8">
+                    <SectionHead>Education</SectionHead>
+                    <div className="bg-white/[0.03] border border-white/[0.05] rounded-[12px] px-4 py-3.5">
+                        <p className="text-[14px] font-semibold text-white/90">{EDUCATION.degree}</p>
+                        <p className="mt-1 text-[13px] text-white/60">{EDUCATION.institution}</p>
+                        <div className="mt-1 flex gap-3 text-[11px] text-white/40">
+                            <span>{EDUCATION.period}</span>
+                            <span>{EDUCATION.result}</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="mb-4">
+                    <SectionHead>Highlights</SectionHead>
+                    <ul className="space-y-2 text-[13px] leading-relaxed text-white/60">
+                        {ACHIEVEMENTS.map((achievement) => <li key={achievement}>• {achievement}</li>)}
+                    </ul>
                 </section>
             </div>
 

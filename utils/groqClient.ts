@@ -1,11 +1,7 @@
 import Groq from "groq-sdk";
 
-const apiKey = process.env.GROQ_API_KEY;
-
-if (!apiKey) throw new Error("groq api is not present");
-
-const client = new Groq({
-    apiKey
-});
-
-export default client;
+export default function createGroqClient() {
+    const apiKey = process.env.GROQ_API_KEY;
+    if (!apiKey) throw new Error("GROQ_API_KEY is not configured");
+    return new Groq({ apiKey });
+}

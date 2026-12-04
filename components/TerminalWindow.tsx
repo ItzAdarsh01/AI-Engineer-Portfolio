@@ -37,7 +37,7 @@ export default function TerminalWindow({ onClose }: TerminalWindowProps) {
       </div>
       <div className={styles.content}>
         <div className={styles.prompt}>
-          <span className={styles.user}>@Saurabh</span> % show tech stack
+          <span className={styles.user}>@Adarsh</span> % show tech stack
         </div>
 
         <table className={styles.techTable}>
@@ -49,35 +49,35 @@ export default function TerminalWindow({ onClose }: TerminalWindowProps) {
           </thead>
           <tbody>
             <tr>
-              <td className={styles.category}><span className={styles.check}>✓</span> Language</td>
-              <td>Java, Javascript, Typescript</td>
+              <td className={styles.category}><span className={styles.check}>✓</span> Languages</td>
+              <td>Python, SQL, JavaScript</td>
             </tr>
             <tr>
-              <td className={styles.category}><span className={styles.check}>✓</span> Frontend</td>
-              <td>React.js, Next.js</td>
-            </tr>
-            <tr>
-              <td className={styles.category}><span className={styles.check}>✓</span> Styling</td>
-              <td>Tailwind CSS, Bootstrap, CSS</td>
+              <td className={styles.category}><span className={styles.check}>✓</span> AI / GenAI</td>
+              <td>RAG, LLM fine-tuning, LangChain, Hugging Face, OpenAI, Ollama</td>
             </tr>
             <tr>
               <td className={styles.category}><span className={styles.check}>✓</span> Backend</td>
-              <td>Node.js, Express</td>
+              <td>FastAPI, Pydantic, SQLAlchemy, REST APIs</td>
             </tr>
             <tr>
-              <td className={styles.category}><span className={styles.check}>✓</span> Database</td>
-              <td>MongoDB, PostgreSQL</td>
+              <td className={styles.category}><span className={styles.check}>✓</span> Data</td>
+              <td>PostgreSQL, MySQL, SQL Server, MongoDB, Redis, ChromaDB, SQLite</td>
             </tr>
             <tr>
-              <td className={styles.category}><span className={styles.check}>✓</span> Dev Tools</td>
-              <td>Git, GitHub, Docker</td>
+              <td className={styles.category}><span className={styles.check}>✓</span> Cloud & DevOps</td>
+              <td>Docker, Linux, AWS, Azure DevOps, Azure App Service, GitHub Actions, CI/CD</td>
+            </tr>
+            <tr>
+              <td className={styles.category}><span className={styles.check}>✓</span> Infrastructure</td>
+              <td>Nginx, Apache, JWT, RBAC, distributed systems</td>
             </tr>
           </tbody>
         </table>
 
         <div className={styles.status}>
-          <div className={styles.success}>✓ 5 of 5 stacks loaded successfully (100%)</div>
-          <div className={styles.renderTime}>⚑ Render time: 6ms</div>
+          <div className={styles.success}>Core skills</div>
+          <div className={styles.renderTime}>AI Engineering · Backend Systems</div>
         </div>
       </div>
     </div>

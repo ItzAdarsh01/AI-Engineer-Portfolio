@@ -14,7 +14,6 @@ import SafariWindow from '@/components/SafariWindow';
 import ChatWindow from '@/components/ChatWindow';
 import { Lacquer, Aubrey } from "next/font/google";
 import Portfolio from "@/components/Portfolio";
-import { useRouter } from "next/navigation";
 import Draggable from 'react-draggable';
 
 const lacquer = Lacquer({
@@ -28,7 +27,6 @@ const aubrey = Aubrey({
 });
 
 export default function Home() {
-  const router = useRouter();
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -52,6 +50,7 @@ export default function Home() {
         src="/images/wallpaper.png"
         alt="macOS Wallpaper"
         fill
+        sizes="100vw"
         className={`${styles.wallpaper} hidden md:block`}
         priority
         onClick={() => setIsPortfolioOpen(true)}
@@ -66,27 +65,24 @@ export default function Home() {
       <div className={`${styles.desktopArea} hidden md:flex`}>
         <div className={styles.iconGrid}>
           <DraggableIcon>
-            <DesktopIcon label="AnyDrop" onClick={() => { window.open("https://anydrop-chi.vercel.app/", "_blank") }} />
+            <DesktopIcon label="AI Projects" onClick={() => setIsPortfolioOpen(true)} />
           </DraggableIcon>
-          <DraggableIcon>
-            <DesktopIcon label="CoinInsight Dashboard" onClick={() => { window.open("https://coininsight.vercel.app/", "_blank") }} />
-          </DraggableIcon>
-          <DraggableIcon>
-            <DesktopIcon label="Frog Safari" onClick={() => { window.open("https://saurabhkushwaha438.github.io/Frog-Soar-Sky-Safari/", "_blank") }} />
-          </DraggableIcon>
-          <DraggableIcon>
-            <DesktopIcon label="Premate" onClick={() => { window.open("https://prepmate-theta.vercel.app/", "_blank") }} />
-          </DraggableIcon>
-        </div>
-        <div className={styles.iconGrid}>
           <DraggableIcon>
             <DesktopIcon label="Resume.pdf" iconPath="/images/pdf.png" onClick={() => { window.open("/files/resume.pdf", "_blank") }} />
           </DraggableIcon>
           <DraggableIcon>
-            <DesktopIcon label="Prism" onClick={() => { window.open("https://prism-eight-snowy.vercel.app/", "_blank") }} />
+            <DesktopIcon label="Contact" iconPath="/images/contact.png" onClick={() => setIsContactOpen(true)} />
+          </DraggableIcon>
+        </div>
+        <div className={styles.iconGrid}>
+          <DraggableIcon>
+            <DesktopIcon label="Tech Stack" iconPath="/images/terminal.png" onClick={() => setIsTerminalOpen(true)} />
           </DraggableIcon>
           <DraggableIcon>
-            <DesktopIcon label="URL Shortner" onClick={() => { window.open("https://urlshortnerfrontend-steel.vercel.app/", "_blank") }} />
+            <DesktopIcon label="GitHub" iconPath="/icons/github.svg" onClick={() => { window.open("https://github.com/ItzAdarsh01", "_blank") }} />
+          </DraggableIcon>
+          <DraggableIcon>
+            <DesktopIcon label="LinkedIn" iconPath="/icons/linkedin.svg" onClick={() => { window.open("https://www.linkedin.com/in/adarsh-kasaudhan-748b93284", "_blank") }} />
           </DraggableIcon>
         </div>
 
@@ -100,7 +96,7 @@ export default function Home() {
             transform: (isTerminalOpen || isGalleryOpen || isContactOpen || isSafariOpen || isPortfolioOpen || isChatOpen) ? 'scale(0.95)' : 'scale(1)',
             transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)'
           }}>
-            <BubbleText className={`${aubrey.className} ${styles.welcomeTextSmall}`}>Hey, I'm Saurabh! welcome to my</BubbleText>
+            <BubbleText className={`${aubrey.className} ${styles.welcomeTextSmall}`}>Hey, I&apos;m Adarsh! welcome to my</BubbleText>
             <BubbleText className={`${lacquer.className} ${styles.welcomeTextLarge}`}>portfolio</BubbleText>
           </div>
 

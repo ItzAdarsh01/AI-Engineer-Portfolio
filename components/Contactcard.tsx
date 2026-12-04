@@ -5,7 +5,7 @@ import { useState } from "react";
 
 const socialLinks = [
     {
-        label: "Github",
+        label: "GitHub",
         icon: (
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
                 <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
@@ -13,30 +13,21 @@ const socialLinks = [
         ),
         bg: "bg-[#E05C5C]",
         hoverBg: "hover:bg-[#C94F4F]",
-        href: "https://github.com/saurabhkushwaha438",
+        href: "https://github.com/ItzAdarsh01",
     },
     {
-        label: "Leetcode",
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-6 h-6">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <path d="M9 9h6M9 12h6M9 15h4" />
-            </svg>
-        ),
+        label: "Email",
+        icon: <span className="text-xl font-semibold">@</span>,
         bg: "bg-[#3DBE6E]",
         hoverBg: "hover:bg-[#2EA85E]",
-        href: "https://leetcode.com/u/saurabhkushwaha917/",
+        href: "mailto:adarsh171101@gmail.com",
     },
     {
-        label: "Twitter/X",
-        icon: (
-            <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-        ),
+        label: "Phone",
+        icon: <span className="text-xl">☎</span>,
         bg: "bg-[#F07B5A]",
         hoverBg: "hover:bg-[#D96B4A]",
-        href: "https://x.com/_100rbh_",
+        href: "tel:+919305790345",
     },
     {
         label: "LinkedIn",
@@ -47,7 +38,7 @@ const socialLinks = [
         ),
         bg: "bg-[#29B6E8]",
         hoverBg: "hover:bg-[#1FA4D4]",
-        href: "https://www.linkedin.com/in/saurabhkushwaha438/",
+        href: "https://www.linkedin.com/in/adarsh-kasaudhan-748b93284",
     },
 ];
 
@@ -93,22 +84,18 @@ export default function ContactCard({ onClose }: ContactCardProps) {
             {/* Content */}
             <div className="px-7 pt-7 pb-8 mt-0">
                 {/* Avatar */}
-                <div className="mb-6 mb-0">
-                    <div className="w-[72px] h-[72px] rounded-full overflow-hidden border-2 border-white/10">
-                        <img
-                            src="/images/dp.jpeg"
-                            alt="Profile"
-                            className="w-full h-full object-cover"
-                        />
+                <div className="mb-6">
+                    <div className="w-[72px] h-[72px] rounded-full border-2 border-white/10 bg-white/10 flex items-center justify-center text-xl font-semibold text-white/80" aria-label="Adarsh Kasaudhan initials">
+                        AK
                     </div>
                 </div>
 
                 {/* Heading */}
                 <h2 className="text-white text-2xl font-semibold mb-2 tracking-tight">
-                    Let's Connect
+                    Let&apos;s Connect
                 </h2>
                 <p className="text-white/50 text-sm mb-7 leading-relaxed">
-                    Got an idea? A bug to squash? Or just wanna talk tech? I'm in.
+                    AI, backend systems, or a new opportunity? Get in touch.
                 </p>
 
                 {/* Social buttons grid */}

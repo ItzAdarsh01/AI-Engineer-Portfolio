@@ -13,16 +13,7 @@ export default function MenuBar({ onOpenPortfolio, onOpenContact }: MenuBarProps
   const [timeString, setTimeString] = useState<string>('');
 
   useEffect(() => {
-    setTimeString(new Date().toLocaleTimeString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-    }));
-    
-    // Optional: update time every minute
-    const interval = setInterval(() => {
+    const updateTime = () => {
       setTimeString(new Date().toLocaleTimeString('en-US', {
         weekday: 'short',
         month: 'short',
@@ -30,9 +21,15 @@ export default function MenuBar({ onOpenPortfolio, onOpenContact }: MenuBarProps
         hour: 'numeric',
         minute: '2-digit',
       }));
-    }, 60000);
-    
-    return () => clearInterval(interval);
+    };
+
+    const timeout = setTimeout(updateTime, 0);
+    const interval = setInterval(updateTime, 60000);
+
+    return () => {
+      clearTimeout(timeout);
+      clearInterval(interval);
+    };
   }, []);
 
   return (
@@ -41,7 +38,7 @@ export default function MenuBar({ onOpenPortfolio, onOpenContact }: MenuBarProps
         <span className={styles.appleLogo}>
           <Image src="/images/logo.svg" alt="Apple" width={19} height={19} />
         </span>
-        <span className={styles.brand}><h4>Saurabh's Portfolio</h4></span>
+        <span className={styles.brand}><h4>Adarsh&apos;s Portfolio</h4></span>
         <span className={styles.menuItem} onClick={onOpenPortfolio}>Projects</span>
         <span className={styles.menuItem} onClick={onOpenContact}>Contact</span>
         <span className={styles.menuItem} onClick={() => window.open('/files/resume.pdf', '_blank')}>Resume</span>

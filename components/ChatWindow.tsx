@@ -1,5 +1,5 @@
 "use client";
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 
 
@@ -15,14 +15,11 @@ export default function ChatWindow({ onClose }: { onClose?: () => void }) {
     const [messages, setMessages] = useState<{ role: string, content: string }[]>([]);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+    const assistantMessageRef = useRef("");
 
     const handleSendMessage = async (msg: string) => {
         if (!msg.trim()) return;
-        console.log(messages);
-
         const newMessages = [...messages, { role: "user", content: msg }];
-
-        console.log(newMessages);
         setMessages(newMessages);
         setInput("");
         setIsLoading(true);
@@ -34,11 +31,12 @@ export default function ChatWindow({ onClose }: { onClose?: () => void }) {
                 body: JSON.stringify({ message: msg, history: messages.map(m => ({ role: m.role, content: m.content })) }),
             });
 
+            if (!res.ok) throw new Error("Chat service request failed");
             if (!res.body) throw new Error("No response body");
 
             const reader = res.body.getReader();
             const decoder = new TextDecoder();
-            let assistantMessage = "";
+            assistantMessageRef.current = "";
 
             setIsLoading(false);
             setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
@@ -46,16 +44,23 @@ export default function ChatWindow({ onClose }: { onClose?: () => void }) {
             while (true) {
                 const { done, value } = await reader.read();
                 if (done) break;
-                assistantMessage += decoder.decode(value, { stream: true });
-                setMessages((prev) => {
-                    const newMsgs = [...prev];
-                    newMsgs[newMsgs.length - 1].content = assistantMessage;
-                    return newMsgs;
-                });
+                assistantMessageRef.current += decoder.decode(value, { stream: true });
+                setMessages((prev) => prev.map((message, index) =>
+                    index === prev.length - 1
+                        ? { ...message, content: assistantMessageRef.current }
+                        : message,
+                ));
             }
         } catch (e) {
             console.error(e);
             setIsLoading(false);
+            setMessages((prev) => [
+                ...prev,
+                {
+                    role: "assistant",
+                    content: "The chat assistant is temporarily unavailable. Please email Adarsh at adarsh171101@gmail.com.",
+                },
+            ]);
         }
     };
 

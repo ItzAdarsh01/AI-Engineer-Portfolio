@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Saurabh's Portfolio",
-  description: "Saurabh's personal portfolio website resembling a macOS interface.",
+  title: "Adarsh Kasaudhan | AI Engineer",
+  description: "Adarsh Kasaudhan's portfolio: AI engineering, GenAI applications, and backend systems.",
 };
 
 export default function RootLayout({
